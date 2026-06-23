@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Convite Muito Importante</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg,#ff9a9e,#fad0c4);
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+}
+
+.container{
+    text-align:center;
+    padding:30px;
+}
+
+h1{
+    color:white;
+    font-size:3rem;
+    margin-bottom:20px;
+    text-shadow:2px 2px 10px rgba(0,0,0,.2);
+}
+
+p{
+    color:white;
+    font-size:1.2rem;
+    margin-bottom:25px;
+}
+
+.buttons{
+    position:relative;
+}
+
+button{
+    padding:15px 35px;
+    font-size:20px;
+    border:none;
+    border-radius:15px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+#sim{
+    background:#2ecc71;
+    color:white;
+    margin-right:15px;
+}
+
+#sim:hover{
+    transform:scale(1.1);
+}
+
+#nao{
+    background:#e74c3c;
+    color:white;
+    position:absolute;
+}
+
+#mensagem{
+    margin-top:30px;
+    color:white;
+    font-size:1.3rem;
+    font-weight:bold;
+    min-height:40px;
+}
+
+#contador{
+    margin-top:15px;
+    color:white;
+}
+
+.coracao{
+    position:fixed;
+    font-size:30px;
+    animation: cair 4s linear forwards;
+}
+
+@keyframes cair{
+    from{
+        transform:translateY(-100px);
+        opacity:1;
+    }
+    to{
+        transform:translateY(110vh);
+        opacity:0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1 id="titulo">Aceita rolezar comigo amanhã? ❤️</h1>
+
+    <p id="subtitulo">
+        Pense com carinho antes de responder...
+    </p>
+
+    <div class="buttons">
+        <button id="sim">Sim 😍</button>
+        <button id="nao">Não 😒</button>
+    </div>
+
+    <div id="mensagem"></div>
+    <div id="contador"></div>
+
+</div>
+
+<script>
+
+const nao = document.getElementById("nao");
+const mensagem = document.getElementById("mensagem");
+const contador = document.getElementById("contador");
+
+let tentativas = 0;
+
+const frases = [
+"🤨 Tem certeza disso?",
+"😴 Acho que você errou o botão...",
+"🚨 Resposta inválida!",
+"😚 Boa tentativa!",
+"🤔 Vamos fingir que não vi isso.",
+"🙃 O botão não está funcionando hoje.",
+"😌 O destino já decidiu.",
+"🚫 Essa opção foi desativada pelo desenvolvedor.",
+"🥺 Não faz isso comigo.",
+"🧐 Revise sua escolha.",
+"💔 Meu advogado recomendou não aceitar essa resposta.",
+"🥱 Tente outra opção."
+];
+
+nao.style.left = "230px";
+nao.style.top = "0px";
+
+nao.addEventListener("mouseover", () => {
+
+    tentativas++;
+
+    contador.innerHTML =
+    `Tentativas de dizer não: ${tentativas}`;
+
+    mensagem.innerHTML =
+    frases[Math.floor(Math.random() * frases.length)];
+
+    const largura =
+    window.innerWidth - nao.offsetWidth - 50;
+
+    const altura =
+    window.innerHeight - nao.offsetHeight - 50;
+
+    const x = Math.random() * largura;
+    const y = Math.random() * altura;
+
+    nao.style.left = `${x}px`;
+    nao.style.top = `${y}px`;
+});
+
+let etapa = 0;
+
+document.getElementById("sim").addEventListener("click", () => {
+
+    etapa++;
+
+    if(etapa === 1){
+        document.getElementById("titulo").innerHTML =
+        "😳 Sério mesmo?";
+        mensagem.innerHTML =
+        "Pense bem...";
+        return;
+    }
+
+    if(etapa === 2){
+        document.getElementById("titulo").innerHTML =
+        "🤔 Tem certeza absoluta?";
+        mensagem.innerHTML =
+        "Sem pressão...";
+        return;
+    }
+
+    if(etapa === 3){
+        document.getElementById("titulo").innerHTML =
+        "😏 Última chance de voltar atrás";
+        mensagem.innerHTML =
+        "Depois não diga que eu não avisei.";
+        return;
+    }
+
+    document.body.innerHTML = `
+    <div style="
+        display:flex;
+        flex-direction:column;
+        justify-content:center;
+        align-items:center;
+        height:100vh;
+        text-align:center;
+        color:white;
+        font-family:Arial;
+        padding:20px;
+    ">
+        <h1 style="font-size:4rem;">
+        🎉 EBAAA! 🎉
+        </h1>
+
+        <h2 style="margin-top:20px;">
+        Rolê confirmado 😗
+        </h2>
+
+        <p style="margin-top:20px;font-size:1.3rem;">
+        Parabéns! Você escolheu a melhor opção disponível 🙂‍↔️
+        </p>
+
+        <h3 style="margin-top:30px;">
+        Agora não tem mais volta 🥱
+        </h3>
+    </div>
+    `;
+
+    criarCoracoes();
+});
+
+function criarCoracoes(){
+
+    setInterval(() => {
+
+        const coracao =
+        document.createElement("div");
+
+        coracao.classList.add("coracao");
+        coracao.innerHTML = "❤️";
+
+        coracao.style.left =
+        Math.random() * window.innerWidth + "px";
+
+        coracao.style.fontSize =
+        (20 + Math.random()*40) + "px";
+
+        document.body.appendChild(coracao);
+
+        setTimeout(()=>{
+            coracao.remove();
+        },4000);
+
+    },150);
+}
+
+</script>
+
+</body>
+</html>
